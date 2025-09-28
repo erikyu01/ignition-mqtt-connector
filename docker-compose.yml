@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: ignition-mosquitto
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+    restart: unless-stopped
+
+  bridge-service:
+    build:
+      context: ./bridge-service
+      dockerfile: Dockerfile
+    container_name: ignition-bridge
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    depends_on:
+      - mosquitto
+    environment:
+      - MQTT_BROKER=mqtt://mosquitto:1883
+    restart: unless-stopped
+
+networks:
+  default:
+    name: ignition-network

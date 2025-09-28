@@ -1,0 +1,22 @@
+{
+  "name": "ignition-mqtt-connector",
+  "version": "1.0.0",
+  "description": "Demo prototype connecting Ignition SCADA through MQTT to Vue3 frontend",
+  "scripts": {
+    "start": "node ignition-sparkplug-simulator.js",
+    "simulator:legacy": "node mqtt-simulator.js",
+    "simulator:sparkplug": "node ignition-sparkplug-simulator.js",
+    "bridge": "cd bridge-service && npm start",
+    "frontend": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "dev:all": "concurrently \"npm run bridge\" \"npm run frontend\" \"npm start\"",
+    "install:all": "npm install && cd bridge-service && npm install && cd ../frontend && npm install"
+  },
+  "dependencies": {
+    "mqtt": "^5.14.1"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
